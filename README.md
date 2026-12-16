@@ -2,7 +2,7 @@
 
 # Clarea
 
-### Investigación visual responsable
+### Investigación visual 
 
 Prototipo multimodal para explorar señales visuales de uñas, palma y yema con un flujo de captura guiado, revisión de calidad e inferencia experimental.
 
