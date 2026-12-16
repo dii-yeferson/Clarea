@@ -1,0 +1,233 @@
+/* Clarea product experience; shared capture/account components remain intact. */
+.institutional-site {
+  --muted: #62545c;
+  --rose-surface: #f6eded;
+  --rose-border: #e3cfd4;
+  --wine-icon-filter: invert(21%) sepia(37%) saturate(1922%) hue-rotate(294deg) brightness(92%) contrast(86%);
+}
+.institutional-site .site-header{padding-top:26px;padding-bottom:30px}
+.institutional-site .main-nav{margin-left:8px;gap:26px}
+.institutional-site .wordmark{position:relative;padding-bottom:17px;font-size:39px;letter-spacing:-1.3px}
+.brand-tag{position:absolute;bottom:0;left:43px;font:600 8px/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
+.institutional-site .hero{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:46px}
+.institutional-site .hero h1{font-size:clamp(54px,5.5vw,82px);line-height:1.01;white-space:normal;margin:24px 0}
+.institutional-site .hero-lead{max-width:510px;font-size:18px;line-height:1.65}
+.institutional-site .hero-actions{gap:26px;flex-wrap:wrap}
+.institutional-site .hero-actions .button{font-size:15px;padding:14px 23px}
+.institutional-site button.text-link{padding:0;background:none;text-decoration:underline;font-size:14px}
+.institutional-site .privacy-line{font-size:12px;color:var(--muted);gap:8px}
+.status-dot{width:7px;height:7px;background:var(--wine);border-radius:100%;flex:none}
+.institutional-site .hero-picture{height:540px}
+.product-principles{display:flex;justify-content:space-between;gap:24px;padding:25px 0;margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.product-principles span{display:flex;align-items:center;gap:12px}.product-principles .icon{width:22px;height:22px}
+.product-section{padding:66px 0 58px}.product-section .section-heading{align-items:flex-end;margin-bottom:32px}
+.product-section h2,.pilot-banner h2,.product-faq h2{font-size:44px;line-height:1.1}.product-section .eyebrow{margin-bottom:12px}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px}.workflow-grid article{border-top:1px solid var(--line);padding-top:23px}
+.workflow-number{font:400 35px/1 var(--serif);color:var(--wine)}.workflow-grid h3{margin:15px 0 10px;font-size:19px}
+.workflow-grid p{color:var(--muted);font-size:14px;line-height:1.8;min-height:102px}.workflow-grid .quiet-link{color:var(--wine);margin-top:12px}
+.pilot-banner{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;border-radius:24px;background:var(--blush);padding:45px 46px}
+.pilot-banner h2{margin:16px 0 19px}.pilot-banner p{font-size:14px;color:var(--muted);line-height:1.8;max-width:490px}.pilot-banner .button{margin-top:24px}
+.pilot-price{padding-left:36px;border-left:1px solid var(--rose-border);align-self:center}.pilot-price>span{font-size:13px;color:var(--muted)}
+.pilot-price>strong{display:block;font:400 64px/1.2 var(--serif);color:var(--wine);margin:10px 0 15px}.pilot-price small{font:400 16px var(--sans);color:var(--muted)}.pilot-price p{font-size:13px}
+.price-rule{height:1px;background:var(--rose-border);margin:23px 0}
+.trust-section{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}.trust-section>div>p:not(.eyebrow){color:var(--muted);font-size:15px;line-height:1.8;margin:20px 0 12px;max-width:520px}
+.trust-lines p{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:95px 1fr;gap:20px}.trust-lines p:first-child{border-top:1px solid var(--line)}.trust-lines strong{color:var(--wine);font-size:13px}.trust-lines span{font-size:14px;line-height:1.7;color:var(--muted)}
+.product-faq{padding:14px 0 55px;max-width:940px}.product-faq h2{margin:13px 0 27px}.product-faq details{border-top:1px solid var(--line);padding:20px 0}.product-faq details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}.product-faq summary{font-size:16px;line-height:1.6}.product-faq details p,.policy-sources p{margin:15px 0 0;font-size:14px;line-height:1.8;color:var(--muted);max-width:820px}
+.institutional-site .site-footer{margin-top:15px;font-size:12px;padding-top:26px;align-items:start;flex-wrap:wrap}.site-footer strong{font:400 29px var(--serif);color:var(--wine)}.institutional-site .site-footer p{margin-top:7px;line-height:1.8}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;padding-top:7px}.footer-links button{background:none;padding:0;font-size:12px;text-decoration:underline;text-underline-offset:4px}.footer-links a{padding:0;text-underline-offset:4px}.institutional-site .site-footer>span{font:400 12px var(--sans);padding-top:8px}
+.stage-badge{font-size:11px;color:var(--wine);background:var(--blush);border:1px solid var(--rose-border);border-radius:20px;padding:8px 13px;white-space:nowrap}
+.pilot-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}.plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin:25px 0}.plan-fields label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.plan-fields select{font:400 14px var(--sans);color:var(--ink);border:1px solid #cfc4c5;border-radius:9px;background:#fff;min-height:48px;padding:9px 10px;width:100%;max-width:100%}.plan-fields select:focus-visible{outline:2px solid var(--wine);outline-offset:3px}.full-field{grid-column:1/-1}
+.research-choice{padding:0;border:0;margin:28px 0}.research-choice legend{font-size:13px;font-weight:600}.research-choice .consent-row{margin:12px 0}.research-choice .field-help{margin-bottom:0}
+.plain-list{padding-left:21px;margin:22px 0;color:var(--muted);font-size:14px;line-height:1.85}.plain-list li{padding-left:4px;margin:11px 0}.pilot-scope{background:var(--rose-surface)}.pilot-scope .quiet-link{color:var(--wine)}
+.generated-plan{margin-top:28px;scroll-margin-top:20px}.plan-summary{display:grid;grid-template-columns:180px 1fr;gap:13px 25px;font-size:14px;line-height:1.7}.plan-summary dt{font-weight:600;color:var(--wine)}.plan-summary dd{margin:0;color:var(--muted)}
+.institutional-actions{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-top:25px}.institutional-roadmap{margin:45px 0 32px}
+.collaboration-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0}.collaboration-steps li{border-top:1px solid var(--line);padding-top:20px}.phase-number{font:400 38px/1 var(--serif);color:var(--wine)}.collaboration-steps h3{font-size:17px;margin:15px 0 12px}.collaboration-steps p{font-size:14px;color:var(--muted);line-height:1.8}
+.readiness{margin:20px 0 40px}.readiness .plain-list{columns:2;column-gap:50px;margin-top:10px}.readiness li{break-inside:avoid}
+.privacy-intro{max-width:1000px;border-left:2px solid var(--wine);padding:3px 0 3px 23px;margin-bottom:35px;font-size:14px;line-height:1.8}.privacy-intro p+p{margin-top:12px;color:var(--muted)}.privacy-intro a{overflow-wrap:anywhere}
+.privacy-columns{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.policy-list{margin:0}.policy-list dt{font-weight:600;margin:23px 0 8px;font-size:15px}.policy-list dd{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+.privacy-commitment{display:flex;gap:22px;padding:35px 0;margin-top:15px;max-width:950px}.privacy-commitment>.icon{width:30px;height:30px;margin-top:3px}.privacy-commitment h2{font-size:36px}.privacy-commitment p{margin-top:15px;color:var(--muted);font-size:15px;line-height:1.8}.policy-sources{border-top:1px solid var(--line);padding:25px 0 40px}.policy-sources a{color:var(--wine)}
+@media(max-width:1120px){.institutional-site .main-nav{gap:17px}.institutional-site .nav-link{font-size:13px}.institutional-site .site-header{gap:16px}.institutional-site .hero{gap:30px}.institutional-site .hero h1{font-size:63px}.institutional-site .hero-picture{height:505px}.institutional-site .hero-lead{font-size:16px}.institutional-site .hero-actions{gap:18px}.product-section h2,.pilot-banner h2{font-size:38px}.pilot-banner{gap:35px;padding:35px}.trust-section{gap:40px}}
+@media(max-width:850px){.institutional-site .hero h1{font-size:54px}.institutional-site .hero-picture{height:470px}.institutional-site .hero-actions{flex-direction:column;align-items:flex-start}.product-principles{font-size:11px;gap:12px}.product-principles span{gap:8px}.workflow-grid{gap:22px}.workflow-grid p{min-height:150px}.pilot-banner{gap:25px;padding:30px}.pilot-price{padding-left:25px}.pilot-layout{grid-template-columns:1.2fr 1fr;gap:18px}.plan-fields{grid-template-columns:1fr;gap:16px}.trust-section{grid-template-columns:1fr;gap:14px}.privacy-columns{gap:18px}.institutional-site .site-footer{gap:20px}.institutional-site .wordmark{font-size:33px}.brand-tag{font-size:7px;left:39px}}
+@media(max-width:700px){.institutional-site .main-nav{gap:12px}.institutional-site .nav-link{font-size:12px}.institutional-site .header-cta{padding:9px 12px;font-size:12px;gap:7px}.institutional-site .hero{grid-template-columns:1fr;gap:24px}.institutional-site .hero h1{font-size:clamp(48px,10vw,68px)}.institutional-site .hero-lead{font-size:17px;max-width:520px}.institutional-site .hero-picture{height:385px}.institutional-site .hero-actions{flex-direction:row;align-items:center}.product-principles{flex-direction:column;gap:15px;font-size:13px}.workflow-grid{grid-template-columns:1fr;gap:26px}.workflow-grid p{min-height:0;max-width:550px}.product-section{padding:40px 0}.product-section h2,.pilot-banner h2{font-size:37px}.pilot-banner{grid-template-columns:1fr;gap:28px;padding:29px 24px}.pilot-price{padding:25px 0 0;border-left:0;border-top:1px solid var(--rose-border)}.pilot-price>strong{font-size:52px}.pilot-layout,.privacy-columns{grid-template-columns:1fr}.collaboration-steps{grid-template-columns:1fr;gap:24px}.readiness .plain-list{columns:1}.plan-summary{grid-template-columns:1fr;gap:6px}.plan-summary dd{margin-bottom:12px}.trust-lines p{grid-template-columns:82px 1fr;gap:12px}.product-faq{padding-bottom:30px}.product-faq h2{font-size:37px}.privacy-commitment h2{font-size:31px}.institutional-site .site-footer>span{margin:0}.institutional-site .surface>p:not(.eyebrow){font-size:14px}}
+@media(max-width:640px){.institutional-site .site-header{padding:22px}.institutional-site .main-nav{gap:0}.institutional-site .nav-link{font-size:15px}.institutional-site .hero{margin-top:0}.institutional-site .hero h1{font-size:clamp(44px,10vw,62px)}.institutional-site .hero-actions{gap:18px}.institutional-site .hero-actions .button{font-size:13px;padding:12px 17px}.institutional-site button.text-link{font-size:13px}.institutional-site .privacy-line{font-size:11px}.institutional-site .hero-picture{height:330px}.institutional-site .wordmark{font-size:38px}.brand-tag{font-size:7px;left:39px}.product-section .section-heading{align-items:flex-start}.product-section .section-heading h2{max-width:none}.product-faq summary{font-size:14px}.footer-links{gap:22px}.stage-badge{white-space:normal}.privacy-intro{padding-left:17px}.privacy-commitment{gap:14px}.privacy-commitment>.icon{width:24px;height:24px}.pilot-config .button{font-size:13px;width:100%;white-space:normal}.generated-plan .button{font-size:13px;white-space:normal}.trust-section h2{font-size:35px}}
+
+/* Identidad institucional: portada, navegación y guía. */
+.institutional-site .site-header { padding-block: 12px; background: white; border-bottom: 1px solid var(--line); }
+.institutional-site .wordmark { padding: 0; }
+.brand-signature { display: block; width: 170px; height: auto; filter: brightness(0) var(--wine-icon-filter); }
+.institutional-site .hero { margin-top: 28px; }
+.institutional-site .hero h1 { font: 650 clamp(44px,5vw,76px)/1.04 var(--sans); letter-spacing: -.05em; }
+.institutional-site .hero h1 em { font: inherit; color: var(--wine); }
+.institutional-site .hero-picture { height: clamp(340px,34vw,510px); }
+.home-page .section-heading h2 { font: 600 clamp(29px,3.4vw,46px)/1.12 var(--sans); letter-spacing: -.035em; }
+.guide-processing { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.guide-processing h3 { margin-bottom: 12px; }
+.guide-details { display: flex; gap: 16px; align-items: start; }
+.guide-detail { margin: 0; flex: 1 1 0; max-width: 210px; min-width: 0; }
+.guide-detail img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.guide-detail img[width="256"] { width: 138px; }
+.guide-detail figcaption { margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.guide-signal-frame { width: 100%; aspect-ratio: 4 / 3; position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--rose-surface); }
+.guide-signal-frame::after { content: ""; position: absolute; inset: 30%; background: var(--rose-border); border: 2px solid var(--wine); }
+@media (max-width: 760px) {
+  .guide-processing { grid-template-columns: 1fr; }
+}
+@media (max-width:640px) {
+  .brand-signature { width: 140px; }
+  .institutional-site .hero-picture { height: 285px; }
+}
+.institutional-site .product-principles { background: var(--rose-surface); padding-inline: clamp(16px,2vw,32px); border-color: var(--line); }
+.guide-content {
+  max-width: 1140px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  column-gap: clamp(26px, 4vw, 64px);
+}
+.guide-example { background: transparent; border-radius: 0; }
+.guide-example > img {
+  display: block;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+}
+.guide-example figcaption { padding: 8px 0 0; color: var(--muted); background: transparent; }
+.guide-instructions { padding-top: 0; }
+.guide-instructions h2 {
+  margin: 9px 0 14px;
+  font: 600 clamp(26px, 2.5vw, 36px)/1.15 var(--sans);
+  letter-spacing: -.035em;
+}
+.guide-checklist { margin-block: 16px; }
+.guide-checklist li { margin-block: 7px; }
+.guide-avoid { padding: 2px 0 2px 13px; background: transparent; border-left: 2px solid var(--wine); border-radius: 0; }
+@media (max-width: 760px) {
+  .guide-content { grid-template-columns: 1fr; }
+  .guide-example { max-width: none; }
+}
+
+#gobierno-datos > .quiet-link { margin-block: 20px; }
+.privacy-page > .quiet-link { margin-bottom: 14px; color: var(--wine); }
+.management-details {
+  margin-block: 24px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.management-details summary { cursor: pointer; font-weight: 600; color: var(--wine); }
+.management-details .field-help { margin-top: 10px; }
+.management-details fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
+.management-details .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.management-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.management-grid label, .lab-form > label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
+.management-grid input, .management-grid select,
+.lab-form input, .lab-form select, .lab-form textarea {
+  width: 100%;
+  min-height: 42px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: 400 16px/1.3 var(--sans);
+}
+.management-details .symptoms { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
+.symptoms legend { padding: 0 0 6px; font-size: 14px; font-weight: 600; }
+.symptoms label { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; }
+.symptoms input { accent-color: var(--wine); margin: 0; }
+.management-details .consent-row { margin: 16px 0 3px; }
+.history-panel { margin-top: 30px; min-width: 0; }
+.history-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.history-panel .field-help, #history-status, #history-error { margin-block: 12px; }
+.history-scroll { max-width: 100%; overflow-x: auto; }
+.history-scroll:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.history-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.history-table th, .history-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.history-table thead th { background: var(--blush); color: var(--wine-dark); vertical-align: bottom; }
+.history-table tbody td, .history-table tbody th { white-space: nowrap; }
+.history-table .quiet-link, #more-history { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
+.history-table small { display: block; color: var(--muted); }
+#more-history { margin-top: 8px; }
+.lab-form { display: grid; gap: 12px; }
+.lab-form p { margin: 0; }
+.lab-form #lab-code { font-weight: 600; }
+.lab-form .dialog-actions { margin-top: 6px; }
+.lab-form textarea { resize: vertical; }
+@media (max-width: 480px) {
+  .management-grid { grid-template-columns: 1fr; }
+  .history-actions .button { padding-inline: 14px; }
+}
+
+.workspace-header .workspace-nav {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.workspace-link {
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.workspace-link:hover, .workspace-link.is-active {
+  color: var(--wine);
+  background: var(--blush);
+}
+.workspace-account-link { border: 1px solid var(--line); }
+.workspace-profile { max-width: 43rem; }
+.workspace-profile h2 { margin-top: 0; }
+.workspace-profile-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.workspace-profile-details > div {
+  padding: 16px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.workspace-profile-details dt { color: var(--muted); font-size: 13px; }
+.workspace-profile-details dd { margin: 6px 0 0; overflow-wrap: anywhere; }
+.workspace-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 24px;
+}
+.workspace-profile #account-session-error { margin-top: 16px; }
+.workspace-page #monitor-panel, .workspace-page .history-panel { margin-top: 0; }
+
+@media (max-width: 680px) {
+  .institutional-site .workspace-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    padding-bottom: 8px;
+  }
+  .workspace-header .workspace-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  .workspace-link { padding-inline: 8px; font-size: 13px; }
+}
+
+@media (max-width: 360px) {
+  .workspace-nav .workspace-link { padding-inline: 5px; font-size: 12px; }
+}

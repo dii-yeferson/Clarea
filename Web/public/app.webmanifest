@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Clarea · Investigación visual",
+  "short_name": "Clarea",
+  "description": "Prototipo de investigación visual multimodal.",
+  "lang": "es-PE",
+  "start_url": "/#captura",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#17342D",
+  "icons": [
+    {"src": "/assets/clarea-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build:demo"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PUBLIC_DEMO_ONLY = "true"
+
+[dev]
+  command = "npm start"
+  targetPort = 4173
+  port = 8888
+  framework = "#custom"

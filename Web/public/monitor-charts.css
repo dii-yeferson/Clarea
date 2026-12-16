@@ -1,0 +1,193 @@
+.monitor-charts {
+  --monitor-alert: #812e48;
+  --monitor-done: #39746a;
+  --monitor-pending: #b9a9b5;
+  --monitor-track: #f4efed;
+  display: grid;
+  gap: .9rem;
+  margin-block: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitor-chart-breakdowns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .9rem;
+}
+
+.monitor-chart {
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.monitor-chart-trend { container-type: inline-size; }
+.monitor-chart-title { color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+.monitor-chart-caption, .monitor-chart-empty, .monitor-chart-denominator {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.monitor-chart-caption { margin-top: .2rem; }
+.monitor-chart-empty {
+  padding: .8rem;
+  margin-top: .85rem;
+  border-radius: .5rem;
+  background: var(--monitor-track);
+}
+
+.monitor-chart-figure {
+  --monitor-plot-height: clamp(7.5rem, 19vw, 11.25rem);
+  display: grid;
+  grid-template-columns: minmax(1.5rem, max-content) minmax(0, 1fr);
+  gap: .55rem;
+  margin-top: 1.25rem;
+}
+
+.monitor-chart-axis {
+  position: relative;
+  height: var(--monitor-plot-height);
+  width: max(1.5rem, var(--axis-width));
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.monitor-chart-tick {
+  position: absolute;
+  right: 0;
+  bottom: var(--level);
+  transform: translateY(50%);
+}
+
+.monitor-chart-field { position: relative; min-width: 0; }
+.monitor-chart-grid {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--monitor-plot-height);
+}
+
+.monitor-chart-gridline {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--level);
+  border-top: 1px solid var(--line);
+}
+
+.monitor-chart-columns {
+  position: relative;
+  display: flex;
+  height: var(--monitor-plot-height);
+  gap: min(.45rem, 1.2%);
+}
+
+.monitor-chart-columns.is-dense { gap: min(.12rem, .25%); }
+.monitor-chart-column {
+  display: flex;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.monitor-chart-column.is-selected { background: #f4e9ed; border-radius: .25rem .25rem 0 0; }
+.monitor-chart-column-bar {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  max-width: 3.5rem;
+}
+
+.monitor-chart-column-bar .monitor-chart-part { flex: 0 0 var(--share); }
+.monitor-chart-timeline {
+  position: relative;
+  margin-top: .35rem;
+  height: 1.25rem;
+}
+
+.monitor-chart-date {
+  position: absolute;
+  left: var(--position);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.monitor-chart-date.is-first { transform: none; }
+.monitor-chart-date.is-last { transform: translateX(-100%); }
+
+.monitor-chart-legend, .monitor-chart-measures {
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0 0;
+}
+
+.monitor-chart-legend { display: flex; gap: .35rem 1rem; flex-wrap: wrap; font-size: .8rem; }
+.monitor-chart-legend li, .monitor-chart-category { display: flex; align-items: center; gap: .45rem; }
+.monitor-chart-key { flex: 0 0 .55rem; height: .55rem; border-radius: .13rem; }
+.monitor-charts .is-alert { background: var(--monitor-alert); }
+.monitor-charts .is-done { background: var(--monitor-done); }
+.monitor-charts .is-pending { background: var(--monitor-pending); }
+
+.monitor-chart-readout {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: .75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.2rem;
+}
+
+.monitor-chart-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .55rem;
+  min-width: 0;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.monitor-chart-day select {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .45rem .55rem;
+  border: 1px solid #bdaab2;
+  border-radius: .5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.monitor-chart-day select:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.monitor-chart-tally { color: var(--ink); font-size: .85rem; }
+.monitor-chart-measures { display: grid; gap: .8rem; }
+.monitor-chart-row { display: flex; align-items: baseline; justify-content: space-between; gap: .55rem; font-size: .85rem; }
+.monitor-chart-row strong { font-weight: 700; }
+.monitor-chart-row > :last-child { flex-shrink: 0; }
+.monitor-chart-bar {
+  display: flex;
+  height: .53rem;
+  overflow: hidden;
+  border-radius: .4rem;
+  margin: .3rem 0 .15rem;
+  background: var(--monitor-track);
+}
+
+.monitor-chart-bar .monitor-chart-part { flex: 0 0 var(--share); }
+.monitor-chart-quality-bar { height: .85rem; margin-top: .8rem; }
+
+@container (max-width: 27rem) {
+  .monitor-chart-date.is-extra { display: none; }
+}
+
+@media (forced-colors: active) {
+  .monitor-chart-column.is-selected { outline: 1px solid Highlight; }
+  .monitor-chart-key, .monitor-chart-part { forced-color-adjust: none; }
+  .monitor-chart-key.is-alert, .monitor-chart-part.is-alert { background: LinkText; }
+  .monitor-chart-key.is-done, .monitor-chart-part.is-done { background: CanvasText; }
+  .monitor-chart-key.is-pending, .monitor-chart-part.is-pending { background: GrayText; }
+}

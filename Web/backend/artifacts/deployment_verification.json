@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "verified_at_utc": "2026-10-17T13:36:38.969497+00:00",
+  "scope": "technical equivalence on synthetic and primary-train raw captures; no clinical validation or test evaluation",
+  "source_hash_format": "utf8_lf",
+  "fusion_sha256": "939b86ad571111133f3733e41c1c55e72a7638f30184464153fbe08077c18dc5",
+  "encoder_sha256": "48dfd826609b341c0673107348ff7965cbd0e07c3ef664533c59ffc2d854ce08",
+  "inference_sha256": "d142e8abad6012a3251ca799fff2f77e41381f1a6e4605c11419dcb9087e6ead",
+  "preprocessing_sha256": "f137c814768995176d8003ade5b82d1f655d158b924a7d7774534552b89b6649",
+  "evidence_sha256": "b0cba6f8a9c5b9cd721587f95d891251d46af1df7d09936d74a4d43154f194f2",
+  "tolerances": {
+    "same_input_encoder_atol": 0.0001,
+    "score_atol": 0.001,
+    "feature_atol": 1e-06
+  },
+  "raw_capture_counts": {
+    "UNAS": 4,
+    "PALMAS": 4,
+    "YEMAS": 3
+  },
+  "technical_score_combinations": 48,
+  "max_score_error": 6.044183152864591e-07,
+  "all_checked_classes_equal": true,
+  "max_tabular_error": 0.0,
+  "clinical_validation": false,
+  "external_test_evaluated": false
+}

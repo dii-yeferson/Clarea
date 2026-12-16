@@ -1,0 +1,46 @@
+/* Institutional proposal and pilot demo; uses the existing visual language. */
+.institutional-site .main-nav{margin-left:20px;gap:28px}
+.institutional-site .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+.institutional-site .hero h1{font-size:clamp(60px,5.6vw,84px);white-space:normal;line-height:1}
+.institutional-site .hero-lead{max-width:490px;font-size:20px;line-height:1.5}
+.institutional-site .hero-actions{gap:25px;flex-wrap:wrap}
+.institutional-site .hero-actions .button{font-size:16px;padding:13px 22px}
+.institutional-site button.text-link{padding:0;background:none;text-decoration:underline}
+.institutional-site .privacy-line{align-items:flex-start;font-size:12px}
+.home-scope{max-width:870px;font-size:13px;color:var(--muted);line-height:1.7;margin:24px 0}
+.institutional-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.institutional-intro .institutional-followup{margin-top:20px}
+.institutional-roadmap{margin-top:38px}
+.institutional-roadmap .section-heading{align-items:baseline}
+.institutional-roadmap .field-help{margin:0}
+.collaboration-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0;counter-reset:phase}
+.collaboration-steps li{border-top:1px solid var(--line);padding-top:20px}
+.phase-number{font:400 38px/1 var(--serif);color:var(--wine)}
+.collaboration-steps h3{font-size:18px;margin:16px 0 12px}
+.collaboration-steps p{font-size:14px;color:var(--muted);line-height:1.75}
+.institutional-actions{display:flex;align-items:center;gap:28px;margin:30px 0 12px;flex-wrap:wrap}
+@media(max-width:1050px){
+  .institutional-site .main-nav{margin-left:0;gap:18px}
+  .institutional-site .nav-link{font-size:14px}
+  .institutional-site .hero h1{font-size:62px}
+  .institutional-site .hero-lead{font-size:17px}
+  .institutional-site .hero-actions{gap:18px}
+  .institutional-intro{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .institutional-site .hero{grid-template-columns:1fr;gap:22px}
+  .institutional-site .hero h1{font-size:clamp(52px,11vw,70px);line-height:1.02}
+  .institutional-site .hero-lead{font-size:17px}
+  .institutional-site .main-nav{gap:0}
+  .institutional-site .nav-link{font-size:15px}
+  .institutional-site .hero-actions{gap:23px}
+  .institutional-site .privacy-line{font-size:11px}
+  .home-scope{margin:8px 0 24px;font-size:12px}
+  .institutional-intro{gap:18px}
+  .institutional-roadmap .section-heading{align-items:flex-start;flex-direction:column;gap:12px}
+  .collaboration-steps{grid-template-columns:1fr;gap:26px}
+  .collaboration-steps h3{margin-top:12px}
+  .collaboration-steps p{font-size:13px}
+  .institutional-actions{gap:18px;align-items:flex-start;flex-direction:column}
+  .institutional-page .date-label{white-space:normal}
+}

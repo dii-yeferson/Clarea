@@ -1,0 +1,10 @@
+html{background:#faf8f5;color:#22212a;font:1rem/1.55 system-ui,sans-serif}
+body{margin:0}
+main{max-width:40rem;margin:auto;padding:clamp(20px,5vw,45px)}
+h1{font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.12;margin:0 0 .8rem}
+h2{margin:0 0 .5rem}
+h3{margin:1rem 0 .2rem;color:#812e48}
+p{margin:0 0 .8rem}
+section{margin-top:2rem;border-top:1px solid #e7dedd;padding-top:1.5rem}
+button{min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:#812e48;color:#fff;font:inherit;font-weight:650}
+button:focus-visible{outline:2px solid #812e48;outline-offset:3px}
