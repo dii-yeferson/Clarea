@@ -3,20 +3,24 @@
   const root=document.getElementById('crop-review-root');
   const items = new Map();
   const keys = ['nails','palm','fingertip'];
-  let timer=null, notice='';
+  let timer=null, notice='', publicApproved=false;
   const confirmations={nails:false,palm:false,fingertip:false};
+  const publicMode=()=>window.APP_CONFIG?.publicDemoOnly===true;
+  const publicConfirm=document.getElementById('public-capture-confirm');
+  publicConfirm?.addEventListener('change',()=>{publicApproved=publicConfirm.checked;updateButton();});
   function pending(){
     return keys.filter(k=>{
       const item=items.get(k);
       return !item || (item.status==='review_required' && !(item.expires_at*1000>Date.now()));
     });
   }
-  function approved(){return !pending().length && keys.every(k=>items.get(k)?.review_token && confirmations[k]);}
+  function approved(){return publicMode()?publicApproved:!pending().length && keys.every(k=>items.get(k)?.review_token && confirmations[k]);}
   function hasRejection(){return [...items.values()].some(item=>item.status==='rejected');}
-  function title(){return approved()?'Recortes confirmados. Puedes analizar.':hasRejection()?'Repite las capturas señaladas.':items.size?'Revisa y confirma cada modalidad.':'Archivos legibles. Falta revisar los recortes.';}
+  function title(){if(publicMode())return approved()?'Archivos confirmados. Puedes analizar.':'Revisa los tres archivos originales y confirma abajo.';return approved()?'Recortes confirmados. Puedes analizar.':hasRejection()?'Repite las capturas señaladas.':items.size?'Revisa y confirma cada modalidad.':'Archivos legibles. Falta revisar los recortes.';}
   function updateButton(){if(state.view==='revision') renderReview();}
   function reset(key){
     for(const k of key?[key]:keys){items.delete(k);confirmations[k]=false;}
+    if(publicMode()){publicApproved=false;if(publicConfirm)publicConfirm.checked=false;}
     draw();
   }
   function text(tag,value,className){const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el;}

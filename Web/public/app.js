@@ -145,11 +145,16 @@ function renderSlots(){
   }
 }
 function renderReview(){
-  const count=readyCount();$('#review-title').textContent=count===3?(window.CaptureReview?.title()||'Archivos legibles. Falta revisar los recortes.'):'Las capturas están incompletas.';$('#review-count').textContent=`${count} de 3`;$('#preview-button').disabled=remote.saving||count!==3||!hasSession();$('#complete-button').disabled=remote.saving||!window.CaptureReview?.approved();
+  const count=readyCount();const publicDemo=window.APP_CONFIG?.publicDemoOnly===true;
+  $('#review-title').textContent=count===3?(window.CaptureReview?.title()||'Revisa las capturas antes de analizarlas.'):'Las capturas están incompletas.';
+  $('#review-count').textContent=`${count} de 3`;
+  $('#preview-button').hidden=publicDemo;
+  $('#public-capture-confirm-row').hidden=!publicDemo;
+  $('#complete-button').disabled=remote.saving||count!==3||!hasSession()||!window.CaptureReview?.approved();
   const labels = {valid:'Legible', invalid:'Revisar', processing:'Leyendo…', pending:'Sin archivo'};
   const changed=window.CaptureReview?.pending() || Object.keys(SPECS);
   const button=$('#preview-button');
-  if(!remote.saving){
+  if(!publicDemo&&!remote.saving){
     button.disabled=count!==3||!hasSession()||!changed.length;
     button.textContent=changed.length===3?'Generar vista previa':changed.length?'Actualizar '+changed.map(k=>SPECS[k].label.toLowerCase()).join(' y '):'Vista previa actualizada';
   }
@@ -161,7 +166,7 @@ function renderResult(){if(!state.complete)return;
   $('#analysis-title').textContent=result?result.label:'Análisis pendiente';
   $('#analysis-description').textContent=result?result.notice:(state.analysisError||'No se ha generado una predicción.');
   $('#analysis-details').textContent=result?`Score: ${result.score.toFixed(4)} · Umbral: ${result.threshold.toFixed(4)} · Modelo: ${result.model} · Versión ${result.version}`:'';
-$('#result-session').textContent=`Evaluación ${state.code} · Guardada · 3 capturas revisadas`;$('#result-files').innerHTML=entries().map(([key,e])=>`<div class="result-file"><span>${SPECS[key].label}</span><span>${e.file?`${SPECS[key].kind==='image'?'Fotografía':'Video'} · ${formatBytes(e.file.size)}`:'Pendiente'}</span></div>`).join('');$('#json-preview').value=can('evaluations:export')?JSON.stringify(payload(),null,2):'';}
+$('#result-session').textContent=window.APP_CONFIG?.publicDemoOnly?'Análisis temporal · No guardado · 3 capturas revisadas':`Evaluación ${state.code} · Guardada · 3 capturas revisadas`;$('#result-files').innerHTML=entries().map(([key,e])=>`<div class="result-file"><span>${SPECS[key].label}</span><span>${e.file?`${SPECS[key].kind==='image'?'Fotografía':'Video'} · ${formatBytes(e.file.size)}`:'Pendiente'}</span></div>`).join('');$('#json-preview').value=can('evaluations:export')?JSON.stringify(payload(),null,2):'';}
 function render(){renderSession();if(state.view==='captura')renderSlots();if(state.view==='revision')renderReview();if(state.view==='resultado')renderResult();}
 async function handleFile(key,file){
   if(remote.saving)return;
@@ -217,17 +222,22 @@ async function preparePreview(){
 }
 async function complete(){
   if(remote.saving||!allowedInDemo('inference:run'))return;
-  if(!hasSession()||readyCount()!==3||!window.CaptureReview.approved()){showView('revision');toast('Genera los recortes y confirma las tres modalidades antes de analizar.');return;}
+  if(!hasSession()||readyCount()!==3||!window.CaptureReview.approved()){showView('revision');toast('Revisa y confirma las tres capturas antes de analizar.');return;}
   if(!navigator.onLine)return showReviewError('Vuelve a conectarte a internet para analizar las capturas.');
+  const publicDemo=window.APP_CONFIG?.publicDemoOnly===true;
   remote.saving=true;const controls=$$('button,input');const disabled=controls.map(el=>el.disabled);controls.forEach(el=>el.disabled=true);
-  const button=$('#complete-button');const previous=button.innerHTML;button.textContent='Analizando capturas revisadas…';
+  const button=$('#complete-button');const previous=button.innerHTML;button.textContent='Analizando con el modelo…';
   showReviewError();
   try{
-    if(!await window.Account.ensure()){showView('cuenta');return;}
-    if(!can('inference:run'))return;
-    state.analysis=await window.EvaluationAPI.infer(remote.id,remote.token,Object.fromEntries(entries().map(([key,e])=>[key,e.file])),window.CaptureReview.token());
+    const files=Object.fromEntries(entries().map(([key,e])=>[key,e.file]));
+    if(publicDemo)state.analysis=await window.EvaluationAPI.publicInfer(files);
+    else{
+      if(!await window.Account.ensure()){showView('cuenta');return;}
+      if(!can('inference:run'))return;
+      state.analysis=await window.EvaluationAPI.infer(remote.id,remote.token,files,window.CaptureReview.token());
+      window.dispatchEvent(new Event('anemia:historychange'));
+    }
     state.analysisError='';state.complete=true;state.finishedAt=new Date().toISOString();showView('resultado');toast('Análisis experimental completado.');
-    window.dispatchEvent(new Event('anemia:historychange'));
   }catch(error){
     state.analysis=null;state.complete=false;
     if(error.code?.startsWith('CAPTURE_REVIEW'))window.CaptureReview.reset();

@@ -63,6 +63,19 @@
       xhr.send(form);
     });
   }
+  async function publicInfer(files) {
+    const base=(window.APP_CONFIG?.inferenceApiUrl||'').replace(/\/$/,'');
+    if(!base)throw new Error('El análisis experimental no está conectado.');
+    const form=new FormData();
+    for(const [name,file] of Object.entries(files))form.append(name,file);
+    let response;
+    try {response=await fetch(`${base}/api/v1/public-inference`,{method:'POST',body:form,credentials:'omit',cache:'no-store'});}
+    catch {throw new Error('No pudimos conectar con el modelo. Comprueba tu conexión e inténtalo otra vez.');}
+    const result=await response.json().catch(()=>null);
+    if(!response.ok){const error=new Error(result?.error?.message||'El modelo no pudo procesar estas capturas. Inténtalo de nuevo.');error.code=result?.error?.code;error.status=response.status;throw error;}
+    if(!result||result.status!=='completed')throw new Error('El modelo devolvió una respuesta inesperada.');
+    return result;
+  }
   async function upload(id,action,files,{reviewToken,confirmed=false,report}={}) {
       const ticket = await request(`/evaluations/${encodeURIComponent(id)}/upload-ticket`,{method:'POST'});
       const uploadBase = (window.APP_CONFIG?.uploadBaseUrl || base).replace(/\/$/,'');
@@ -113,6 +126,7 @@
     exportXlsx: () => request('/evaluations/export.xlsx', {format: 'xlsx'}),
     confirmLab: (id, body) => request(`/evaluations/${encodeURIComponent(id)}/lab-confirmation`, {method:'PATCH',body}),
     model: () => request('/model'),
+    publicInfer,
     preview: (id,files,report) => upload(id,'preview',files,{report}),
     infer: (id,token,files,reviewToken) => upload(id,'infer',files,{reviewToken,confirmed:true}),
     create: (code, metadata) => request('/evaluations', {method:'POST', body:{...metadata,code,consent:true}}),
